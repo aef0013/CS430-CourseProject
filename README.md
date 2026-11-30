@@ -21,6 +21,44 @@ This program detects phishing emails using local machine learning.
 
    python -m streamlit run app.py
 
-## Project Status
+## Machine Learning
 
-Under development.
+The application uses a locally trained machine learning
+pipeline consisting of TF-IDF vectorization and
+Logistic Regression.
+
+No external AI APIs or paid services are required.
+
+### Training Dataset
+
+Phishing Email Detection Dataset:
+
+https://www.kaggle.com/datasets/subhajournal/phishingemails
+
+### Training the Model
+
+1. Download Phishing_Email.csv.
+2. Place the file inside the data directory.
+3. Run:
+
+   python training/train_model.py
+
+The trained model and evaluation metrics will be saved
+inside the models directory.
+
+### Testing the Model
+
+Run:
+
+    python test_classifier.py
+
+### Limitations
+
+The model classifies emails based on text patterns.
+
+It does not verify sender authenticity, inspect
+attachments, visit URLs, or guarantee that an email
+is safe.
+
+Model evaluation scores are based on the selected
+dataset and may not represent real-world performance.

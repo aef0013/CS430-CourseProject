@@ -1,0 +1,28 @@
+{
+    "model_name": "Logistic Regression",
+    "vectorizer": "TF-IDF",
+    "dataset": "Phishing_Email.csv",
+    "total_records": 17513,
+    "training_records": 14010,
+    "testing_records": 3503,
+    "accuracy": 0.9817299457607764,
+    "precision": 0.9726235741444867,
+    "recall": 0.9785768936495792,
+    "f1_score": 0.9755911517925248,
+    "confusion_matrix": [
+        [
+            2160,
+            36
+        ],
+        [
+            28,
+            1279
+        ]
+    ],
+    "class_labels": [
+        "Legitimate",
+        "Phishing"
+    ],
+    "sklearn_version": "1.9.1",
+    "trained_at": "2026-11-30T04:45:36.259594+00:00"
+}

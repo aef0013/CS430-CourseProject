@@ -1,8 +1,14 @@
+# Phishing Detector Application
+# Alberto Frutos and Jackson Banda
+# CS 430-01
 import streamlit as st
 import platform
 import sklearn
 import pandas as pd
-
+from core.classifier import (
+    model_exists,
+    get_model_metrics
+)
 from core.database import (
     init_database,
     get_statistics,
@@ -120,7 +126,118 @@ with col2:
     )
 
 st.divider()
+# Machine learning model information
+st.subheader("Machine Learning Performance")
 
+if model_exists():
+
+    metrics = get_model_metrics()
+
+    if metrics:
+
+        st.caption(
+            f'{metrics["vectorizer"]} + '
+            f'{metrics["model_name"]}'
+        )
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric(
+            "Accuracy",
+            f'{metrics["accuracy"]:.2%}'
+        )
+
+        col2.metric(
+            "Precision",
+            f'{metrics["precision"]:.2%}'
+        )
+
+        col3.metric(
+            "Recall",
+            f'{metrics["recall"]:.2%}'
+        )
+
+        col4.metric(
+            "F1 Score",
+            f'{metrics["f1_score"]:.2%}'
+        )
+
+        with st.expander("Model Training Details"):
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                "Dataset Records",
+                f'{metrics["total_records"]:,}'
+            )
+
+            col2.metric(
+                "Training Records",
+                f'{metrics["training_records"]:,}'
+            )
+
+            col3.metric(
+                "Testing Records",
+                f'{metrics["testing_records"]:,}'
+            )
+
+            st.write(
+                "**Dataset:**",
+                metrics["dataset"]
+            )
+
+            st.write(
+                "**Algorithm:**",
+                metrics["model_name"]
+            )
+
+            st.write(
+                "**Vectorizer:**",
+                metrics["vectorizer"]
+            )
+
+            st.write(
+                "**Training Date:**",
+                metrics["trained_at"]
+            )
+
+            st.write("**Confusion Matrix**")
+
+            matrix = pd.DataFrame(
+                metrics["confusion_matrix"],
+                index=[
+                    "Actual Legitimate",
+                    "Actual Phishing"
+                ],
+                columns=[
+                    "Predicted Legitimate",
+                    "Predicted Phishing"
+                ]
+            )
+
+            st.dataframe(
+                matrix,
+                use_container_width=True
+            )
+
+        st.caption(
+            "Performance metrics are calculated "
+            "using the held-out testing dataset."
+        )
+
+    else:
+
+        st.warning(
+            "Model evaluation metrics are unavailable."
+        )
+
+else:
+
+    st.warning(
+        "The machine learning model has not been trained."
+    )
+
+st.divider()
 # System information
 with st.expander("System Information"):
 
